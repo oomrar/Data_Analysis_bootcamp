@@ -1,7 +1,7 @@
 ```mermaid
 erDiagram
 
-    CLIENTI {
+    CLIENTE {
         int id_cliente PK
         string nome
         string cognome
@@ -9,7 +9,7 @@ erDiagram
         string telefono
     }
 
-    CONTRATTI {
+    CONTRATTO {
         int id_contratto PK
         int id_cliente FK
         decimal tariffa
@@ -18,27 +18,27 @@ erDiagram
         boolean stato
     }
 
-    CONTATORI {
+    CONTATORE {
         int id_contatore PK
         string tipologia
         string ubicazione
         string pod
     }
 
-    CONTRATTI_CONTATORI {
+    CONTRATTO_CONTATORE {
         int id_contratto PK, FK
         int id_contatore PK, FK
         date data_associazione
     }
 
-    LETTURE {
+    LETTURA {
         int id_lettura PK
         int id_contatore FK
         date data_lettura
         decimal consumo
     }
 
-    FATTURE {
+    FATTURA {
         int id_fattura PK
         int id_contratto FK
         date data_fattura
@@ -47,17 +47,17 @@ erDiagram
         string stato
     }
 
-    PAGAMENTI {
+    PAGAMENTO {
         int id_pagamento PK
         int id_fattura FK
         date data_pagamento
         decimal importo_pagato
     }
 
-    CLIENTI ||--o{ CONTRATTI : stipula
-    CONTRATTI ||--o{ CONTRATTI_CONTATORI : include
-    CONTATORI ||--o{ CONTRATTI_CONTATORI : assegnato
-    CONTATORI ||--o{ LETTURE : registra
-    CONTRATTI ||--o{ FATTURE : genera
-    FATTURE ||--o{ PAGAMENTI : riceve
-
+    CLIENTE ||--o{ CONTRATTO : stipula
+    CONTRATTO ||--o{ CONTRATTO_CONTATORE : include
+    CONTATORE ||--o{ CONTRATTO_CONTATORE : assegnato
+    CONTATORE ||--o{ LETTURA : registra
+    CONTRATTO ||--o{ FATTURA : genera
+    FATTURA ||--o{ PAGAMENTO : riceve
+```
