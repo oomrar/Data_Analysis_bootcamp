@@ -1,7 +1,7 @@
 USE EnergyUtilityDB;
 GO
 
-CREATE NONCLUSTERED INDEX IX_Letture_DataLettura_IdContatore
+CREATE NONCLUSTERED INDEX IX_Letture_DataLettura_IdContator
 ON dbo.Letture (DataLettura, IdContatore)
 INCLUDE (Consumo);
 GO
