@@ -47,7 +47,7 @@ CREATE TABLE dbo.Letture(
     Consumo DECIMAL (10,4) NOT NULL,
     FOREIGN KEY (IdContatore) REFERENCES dbo.Contatori (IdContatore),
     CHECK (Consumo >= 0)
-)
+);
 
 CREATE TABLE dbo.Fatture(
     IdFattura INT IDENTITY (1,1) PRIMARY KEY,

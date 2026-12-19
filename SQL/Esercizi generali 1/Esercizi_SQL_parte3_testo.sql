@@ -68,3 +68,6 @@ ON c.IdCorriere = f.IdCorriere
 WHERE YEAR(f.DataFattura) = 2018
 GROUP BY c.IdCorriere, c.Denominazione
 ORDER BY MediaConsegne ASC
+
+
+
